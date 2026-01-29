@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getDisplayName, setDisplayName } from "./lib/storage";
 
 function normalizeRoomCode(code: string): string {
@@ -11,9 +11,15 @@ function normalizeRoomCode(code: string): string {
 
 export default function Home() {
   const router = useRouter();
-  const [name, setName] = useState(() => getDisplayName());
+  // Avoid reading localStorage during render to prevent SSR/CSR hydration mismatches.
+  const [name, setName] = useState("");
   const [joinCode, setJoinCode] = useState("");
   const canContinue = name.trim().length > 0;
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setName(getDisplayName());
+  }, []);
 
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-black dark:text-zinc-50">

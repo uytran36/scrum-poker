@@ -16,6 +16,19 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### Multi-tab vs multi-browser
+
+- Opening multiple tabs/windows in the same browser works without a backend (uses `BroadcastChannel`).
+- If you want to open the same room across different browsers (Chrome + Edge) or different devices, you need a network transport.
+
+For local development, run:
+
+```bash
+npm run dev:live
+```
+
+This starts Next.js plus a tiny WebSocket server on `ws://localhost:3001`.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
